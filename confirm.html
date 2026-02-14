@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ready to read this chapter?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="confirm-page">
+
+  <div class="hearts">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="confirm-wrap">
+    <div class="confirm-box intro-pop">
+      <div class="confirm-badge">📖 Chapter Unlocked</div>
+
+      <h1 class="confirm-title">Ready to read this chapter? 💗</h1>
+      <p class="confirm-sub">This part of our story is waiting for you.</p>
+
+      <div class="confirm-actions">
+        <a id="goLink" class="confirm-btn" href="#" target="_blank" rel="noopener">
+          Open the chapter ❤️
+        </a>
+
+        <a class="back-btn" href="surprise.html">← Go back</a>
+      </div>
+
+      <p class="confirm-tip">Tip: Take your time… read it slowly 🥰</p>
+    </div>
+  </div>
+
+  <script>
+    // Gets the URL from: confirm.html?link=...
+    const params = new URLSearchParams(window.location.search);
+    const link = params.get("link");
+
+    const goLink = document.getElementById("goLink");
+    if (link) {
+      goLink.href = link;
+    } else {
+      // fallback if no link passed
+      goLink.href = "surprise.html";
+      goLink.textContent = "Go back to chapters 💗";
+      goLink.removeAttribute("target");
+    }
+  </script>
+</body>
+</html>
